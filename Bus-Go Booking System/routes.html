@@ -1,0 +1,353 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Popular Routes | BusGo</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg bg-white shadow-sm sticky-top">
+    <div class="container">
+
+        <a class="navbar-brand fw-bold fs-3" href="index.html">
+            <span style="color:#f47721;">Bus</span>Go
+        </a>
+
+        <button class="navbar-toggler" type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNavbar">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html">Home</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="index.html#whyBusGo">Why BusGo?</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link active fw-bold" href="routes.html">Popular Routes</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="contact.html">Contact</a>
+                </li>
+
+                <li class="nav-item">
+                    <a href="index.html#searchSection" class="btn btn-primary rounded-pill px-4">
+                        Book Now
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+
+
+<!-- PAGE HERO -->
+<section class="py-5 text-white"
+    style="background:linear-gradient(120deg,#102d55,#245b91);">
+
+    <div class="container py-5 text-center">
+
+        <span class="badge bg-warning text-dark rounded-pill px-3 py-2 mb-3">
+            EXPLORE INDIA
+        </span>
+
+        <h1 class="display-4 fw-bold">
+            Discover Popular Bus Routes
+        </h1>
+
+        <p class="lead mt-3">
+            Explore India's favourite destinations and book your next journey with BusGo.
+        </p>
+
+        <a href="index.html#searchSection" class="btn btn-warning btn-lg rounded-pill px-5 mt-3">
+            Book Your Journey <i class="bi bi-arrow-right ms-2"></i>
+        </a>
+
+    </div>
+</section>
+
+
+<!-- POPULAR ROUTES -->
+<section class="py-5">
+    <div class="container">
+
+        <div class="text-center mb-5">
+            <span class="text-uppercase fw-bold" style="color:#f47721;">
+                Top Destinations
+            </span>
+
+            <h2 class="fw-bold mt-2">Most Travelled Routes</h2>
+
+            <p class="text-muted">
+                Choose your destination and plan your journey with ease.
+            </p>
+        </div>
+
+
+        <div class="row g-4">
+
+            <!-- ROUTE 1 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm overflow-hidden">
+
+                    <img src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=900&q=80"
+                        class="card-img-top" alt="Mumbai city"
+                        style="height:220px;object-fit:cover;">
+
+                    <div class="card-body p-4">
+
+                        <span class="badge bg-light text-primary mb-3">POPULAR</span>
+
+                        <h4 class="fw-bold">Mumbai → Pune</h4>
+
+                        <p class="text-muted">
+                            A quick and convenient journey between two major Maharashtra cities.
+                        </p>
+
+                        <div class="d-flex justify-content-between border-top pt-3">
+                            <span><i class="bi bi-clock"></i> Approx. 3-4 hrs</span>
+                            <span class="fw-bold">From ₹399</span>
+                        </div>
+
+                        <a href="index.html?from=Mumbai&to=Pune#searchSection"
+                            class="btn btn-primary w-100 mt-3">
+                            Book This Route
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ROUTE 2 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm overflow-hidden">
+
+                    <img src="https://images.unsplash.com/photo-1595658658481-d53d3f999875?auto=format&fit=crop&w=900&q=80"
+                        class="card-img-top" alt="Goa beach"
+                        style="height:220px;object-fit:cover;">
+
+                    <div class="card-body p-4">
+
+                        <span class="badge bg-light text-primary mb-3">BEACH GETAWAY</span>
+
+                        <h4 class="fw-bold">Mumbai → Goa</h4>
+
+                        <p class="text-muted">
+                            Enjoy a comfortable road trip to Goa's beautiful beaches.
+                        </p>
+
+                        <div class="d-flex justify-content-between border-top pt-3">
+                            <span><i class="bi bi-clock"></i> Approx. 10-12 hrs</span>
+                            <span class="fw-bold">From ₹799</span>
+                        </div>
+
+                        <a href="index.html?from=Mumbai&to=Goa#searchSection"
+                            class="btn btn-primary w-100 mt-3">
+                            Book This Route
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ROUTE 3 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm overflow-hidden">
+
+                    <img src="https://images.unsplash.com/photo-1599661046827-dacff0c0f09a?auto=format&fit=crop&w=900&q=80"
+                        class="card-img-top" alt="Bangalore city"
+                        style="height:220px;object-fit:cover;">
+
+                    <div class="card-body p-4">
+
+                        <span class="badge bg-light text-primary mb-3">CITY CONNECT</span>
+
+                        <h4 class="fw-bold">Pune → Bangalore</h4>
+
+                        <p class="text-muted">
+                            Connect Maharashtra with India's technology capital.
+                        </p>
+
+                        <div class="d-flex justify-content-between border-top pt-3">
+                            <span><i class="bi bi-clock"></i> Approx. 12-14 hrs</span>
+                            <span class="fw-bold">From ₹999</span>
+                        </div>
+
+                        <a href="index.html?from=Pune&to=Bangalore#searchSection"
+                            class="btn btn-primary w-100 mt-3">
+                            Book This Route
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ROUTE 4 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm overflow-hidden">
+
+                    <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=80"
+                        class="card-img-top" alt="Mumbai coastline"
+                        style="height:220px;object-fit:cover;">
+
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold">Mumbai → Nashik</h4>
+
+                        <p class="text-muted">
+                            Travel comfortably to the scenic city of Nashik.
+                        </p>
+
+                        <div class="d-flex justify-content-between border-top pt-3">
+                            <span><i class="bi bi-clock"></i> Approx. 4-5 hrs</span>
+                            <span class="fw-bold">From ₹449</span>
+                        </div>
+
+                        <a href="index.html?from=Mumbai&to=Nashik#searchSection"
+                            class="btn btn-primary w-100 mt-3">
+                            Book This Route
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ROUTE 5 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm overflow-hidden">
+
+                    <img src="https://images.unsplash.com/photo-1567157577867-05ccb1388e66?auto=format&fit=crop&w=900&q=80"
+                        class="card-img-top" alt="Jaipur city"
+                        style="height:220px;object-fit:cover;">
+
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold">Delhi → Jaipur</h4>
+
+                        <p class="text-muted">
+                            Explore Rajasthan's royal heritage with a convenient bus journey.
+                        </p>
+
+                        <div class="d-flex justify-content-between border-top pt-3">
+                            <span><i class="bi bi-clock"></i> Approx. 5-6 hrs</span>
+                            <span class="fw-bold">From ₹499</span>
+                        </div>
+
+                        <a href="index.html?from=Delhi&to=Jaipur#searchSection"
+                            class="btn btn-primary w-100 mt-3">
+                            Book This Route
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+
+            <!-- ROUTE 6 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="card h-100 border-0 shadow-sm overflow-hidden">
+
+                    <img src="https://images.unsplash.com/photo-1590050752117-238cb0fb12b1?auto=format&fit=crop&w=900&q=80"
+                        class="card-img-top" alt="Hyderabad city"
+                        style="height:220px;object-fit:cover;">
+
+                    <div class="card-body p-4">
+
+                        <h4 class="fw-bold">Pune → Hyderabad</h4>
+
+                        <p class="text-muted">
+                            Discover Hyderabad with an easy intercity bus connection.
+                        </p>
+
+                        <div class="d-flex justify-content-between border-top pt-3">
+                            <span><i class="bi bi-clock"></i> Approx. 9-10 hrs</span>
+                            <span class="fw-bold">From ₹699</span>
+                        </div>
+
+                        <a href="index.html?from=Pune&to=Hyderabad#searchSection"
+                            class="btn btn-primary w-100 mt-3">
+                            Book This Route
+                        </a>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- CTA -->
+<section class="py-5 text-center" style="background:#f5f7fb;">
+
+    <div class="container py-4">
+
+        <h2 class="fw-bold">Ready for Your Next Journey?</h2>
+
+        <p class="text-muted">
+            Find your bus, select your seat and travel with BusGo.
+        </p>
+
+        <a href="index.html#searchSection" class="btn btn-primary btn-lg rounded-pill px-5">
+            Search Buses
+        </a>
+
+    </div>
+</section>
+
+
+<!-- FOOTER -->
+<footer class="py-4 bg-dark text-white text-center">
+
+    <div class="container">
+        <h4 class="fw-bold">
+            <span style="color:#f47721;">Bus</span>Go
+        </h4>
+
+        <p class="text-white-50 mb-2">
+            Your journey, our responsibility.
+        </p>
+
+        <small class="text-white-50">
+            © <span id="currentYear"></span> BusGo. All rights reserved.
+        </small>
+    </div>
+
+</footer>
+
+
+<script>
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

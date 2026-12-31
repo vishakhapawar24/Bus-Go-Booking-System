@@ -1,0 +1,985 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Book comfortable and affordable bus tickets with BusGo. Explore routes, choose your seats and travel with confidence.">
+
+    <title>BusGo | Online Bus Ticket Booking</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+
+            <a class="navbar-brand fw-bold" href="index.html">
+                <span class="brand-icon">
+                    <i class="bi bi-bus-front-fill"></i>
+                </span>
+                Bus<span class="brand-highlight">Go</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNavbar">
+
+                <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
+
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home">Home</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="why-busgo.html">Why BusGo?</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="routes.html">Popular Routes</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#searchSection"
+                           onclick="showView('bookings')">My Bookings</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+
+                </ul>
+
+                <a href="#searchSection" class="btn btn-primary-custom">
+                    Book Your Bus
+                    <i class="bi bi-arrow-right ms-2"></i>
+                </a>
+
+            </div>
+        </div>
+    </nav>
+
+
+    <!-- ================= HOME SECTION ================= -->
+
+    <main>
+
+        <section class="hero-section" id="home">
+
+            <div class="hero-overlay"></div>
+
+            <div class="container hero-content">
+
+                <div class="row align-items-center">
+
+                    <div class="col-lg-7">
+
+                        <span class="hero-badge">
+                            <i class="bi bi-stars me-2"></i>
+                            Your Journey Starts Here
+                        </span>
+
+                        <h1>
+                            Travel More.
+                            <span>Worry Less.</span>
+                            Go with BusGo.
+                        </h1>
+
+                        <p class="hero-description">
+                            Discover comfortable journeys, affordable fares
+                            and hassle-free bus bookings with BusGo.
+                        </p>
+
+                        <div class="hero-points">
+                            <span>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Easy Booking
+                            </span>
+
+                            <span>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Comfortable Travel
+                            </span>
+
+                            <span>
+                                <i class="bi bi-check-circle-fill"></i>
+                                Secure Payments
+                            </span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BUS SEARCH FORM -->
+
+                <div class="search-card" id="searchSection">
+
+                    <div class="search-card-heading">
+                        <div>
+                            <h4>Where do you want to go?</h4>
+                            <p>Find and book your perfect bus journey.</p>
+                        </div>
+
+                        <span class="search-heading-icon">
+                            <i class="bi bi-bus-front"></i>
+                        </span>
+                    </div>
+
+                    <form id="searchForm">
+
+                        <div class="row g-3 align-items-end">
+
+                            <div class="col-lg-3 col-md-6">
+
+                                <label for="fromCity" class="form-label">
+                                    <i class="bi bi-geo-alt me-1"></i>
+                                    From
+                                </label>
+
+                                <select class="form-select" id="fromCity" required>
+                                    <option value="">Select departure city</option>
+                                    <option value="Mumbai">Mumbai</option>
+                                    <option value="Pune">Pune</option>
+                                    <option value="Goa">Goa</option>
+                                    <option value="Bangalore">Bangalore</option>
+                                    <option value="Hyderabad">Hyderabad</option>
+                                    <option value="Nashik">Nashik</option>
+                                    <option value="Delhi">Delhi</option>
+                                    <option value="Ahmedabad">Ahmedabad</option>
+                                </select>
+
+                            </div>
+
+
+                            <div class="col-lg-1 col-md-6 swap-column">
+
+                                <button type="button" id="swapCities"
+                                    class="swap-btn"
+                                    title="Swap cities"
+                                    aria-label="Swap departure and destination cities">
+
+                                    <i class="bi bi-arrow-left-right"></i>
+
+                                </button>
+
+                            </div>
+
+
+                            <div class="col-lg-3 col-md-6">
+
+                                <label for="toCity" class="form-label">
+                                    <i class="bi bi-geo-alt-fill me-1"></i>
+                                    To
+                                </label>
+
+                                <select class="form-select" id="toCity" required>
+                                    <option value="">Select destination city</option>
+                                    <option value="Mumbai">Mumbai</option>
+                                    <option value="Pune">Pune</option>
+                                    <option value="Goa">Goa</option>
+                                    <option value="Bangalore">Bangalore</option>
+                                    <option value="Hyderabad">Hyderabad</option>
+                                    <option value="Nashik">Nashik</option>
+                                    <option value="Delhi">Delhi</option>
+                                    <option value="Ahmedabad">Ahmedabad</option>
+                                </select>
+
+                            </div>
+
+
+                            <div class="col-lg-3 col-md-6">
+
+                                <label for="travelDate" class="form-label">
+                                    <i class="bi bi-calendar-event me-1"></i>
+                                    Journey Date
+                                </label>
+
+                                <input type="date" class="form-control"
+                                    id="travelDate" required>
+
+                            </div>
+
+
+                            <div class="col-lg-2 col-md-12">
+
+                                <button type="submit"
+                                    class="btn btn-search w-100">
+
+                                    <i class="bi bi-search me-2"></i>
+                                    Search Buses
+
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= WHY BUSGO ================= -->
+
+        <section class="section-padding" id="whyBusGo">
+
+            <div class="container">
+
+                <div class="section-heading text-center">
+
+                    <span class="section-label">WHY CHOOSE US</span>
+
+                    <h2>Travel Smarter with BusGo</h2>
+
+                    <p>
+                        We make every journey simple, comfortable
+                        and convenient.
+                    </p>
+
+                </div>
+
+
+                <div class="row g-4 mt-3">
+
+                    <div class="col-lg-3 col-md-6">
+
+                        <div class="feature-card">
+
+                            <div class="feature-icon">
+                                <i class="bi bi-ticket-perforated"></i>
+                            </div>
+
+                            <h5>Easy Booking</h5>
+
+                            <p>
+                                Book your bus tickets in just a few
+                                simple steps.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-lg-3 col-md-6">
+
+                        <div class="feature-card">
+
+                            <div class="feature-icon">
+                                <i class="bi bi-shield-check"></i>
+                            </div>
+
+                            <h5>Secure Payments</h5>
+
+                            <p>
+                                Enjoy a simple and secure demo
+                                payment experience.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-lg-3 col-md-6">
+
+                        <div class="feature-card">
+
+                            <div class="feature-icon">
+                                <i class="bi bi-emoji-smile"></i>
+                            </div>
+
+                            <h5>Comfortable Travel</h5>
+
+                            <p>
+                                Explore different bus types and
+                                choose your preferred seats.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-lg-3 col-md-6">
+
+                        <div class="feature-card">
+
+                            <div class="feature-icon">
+                                <i class="bi bi-headset"></i>
+                            </div>
+
+                            <h5>Customer Support</h5>
+
+                            <p>
+                                Get assistance for your booking
+                                and travel-related questions.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= POPULAR ROUTES ================= -->
+
+        <section class="section-padding routes-section" id="popularRoutes">
+
+            <div class="container">
+
+                <div class="section-heading">
+
+                    <span class="section-label">EXPLORE DESTINATIONS</span>
+
+                    <h2>Popular Bus Routes</h2>
+
+                    <p>
+                        Discover some of the most travelled routes
+                        and start planning your next journey.
+                    </p>
+
+                </div>
+
+
+                <div class="row g-4 mt-3">
+
+                    <div class="col-lg-4 col-md-6">
+
+                        <div class="route-card">
+
+                            <img src="https://images.unsplash.com/photo-1570168007204-dfb528c6958f?auto=format&fit=crop&w=900&q=85"
+                                alt="Mumbai city">
+
+                            <div class="route-card-content">
+
+                                <span class="route-tag">POPULAR ROUTE</span>
+
+                                <h5>Mumbai <i class="bi bi-arrow-right"></i> Pune</h5>
+
+                                <p>Explore the city of culture and education.</p>
+
+                                <button class="btn btn-outline-primary"
+                                    onclick="selectRoute('Mumbai','Pune')">
+                                    Explore Buses
+                                    <i class="bi bi-arrow-up-right ms-2"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-lg-4 col-md-6">
+
+                        <div class="route-card">
+
+                            <img src="https://images.unsplash.com/photo-1512343879784-a960bf40e7f2?auto=format&fit=crop&w=900&q=85"
+                                alt="Goa beach">
+
+                            <div class="route-card-content">
+
+                                <span class="route-tag">WEEKEND FAVOURITE</span>
+
+                                <h5>Mumbai <i class="bi bi-arrow-right"></i> Goa</h5>
+
+                                <p>Enjoy beaches, sunsets and memorable trips.</p>
+
+                                <button class="btn btn-outline-primary"
+                                    onclick="selectRoute('Mumbai','Goa')">
+                                    Explore Buses
+                                    <i class="bi bi-arrow-up-right ms-2"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-lg-4 col-md-6">
+
+                        <div class="route-card">
+
+                            <img src="https://images.unsplash.com/photo-1596176530529-78163a4f7af2?auto=format&fit=crop&w=900&q=85"
+                                alt="Bangalore city">
+
+                            <div class="route-card-content">
+
+                                <span class="route-tag">CITY CONNECT</span>
+
+                                <h5>Pune <i class="bi bi-arrow-right"></i> Bangalore</h5>
+
+                                <p>Plan your next business or leisure journey.</p>
+
+                                <button class="btn btn-outline-primary"
+                                    onclick="selectRoute('Pune','Bangalore')">
+                                    Explore Buses
+                                    <i class="bi bi-arrow-up-right ms-2"></i>
+                                </button>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= BUS RESULTS ================= -->
+
+        <section class="section-padding app-view" id="resultsView">
+
+            <div class="container">
+
+                <div class="results-header">
+
+                    <div>
+                        <span class="section-label">AVAILABLE BUSES</span>
+                        <h2 id="resultsTitle">Available Buses</h2>
+                        <p id="resultsDate"></p>
+                    </div>
+
+                    <button class="btn btn-outline-secondary"
+                        onclick="showView('home')">
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Modify Search
+                    </button>
+
+                </div>
+
+
+                <div class="results-toolbar">
+
+                    <span id="resultCount">0 buses found</span>
+
+                    <div class="d-flex flex-wrap gap-3 align-items-center">
+
+                        <label class="form-check">
+                            <input class="form-check-input" type="checkbox" id="acOnly">
+                            <span class="form-check-label">AC only</span>
+                        </label>
+
+                        <label class="form-check">
+                            <input class="form-check-input" type="checkbox" id="sleeperOnly">
+                            <span class="form-check-label">Sleeper only</span>
+                        </label>
+
+                        <select class="form-select sort-select" id="sortBy"
+                            aria-label="Sort buses">
+                            <option value="recommended">Recommended</option>
+                            <option value="priceLow">Price: Low to High</option>
+                            <option value="priceHigh">Price: High to Low</option>
+                            <option value="rating">Highest Rated</option>
+                        </select>
+
+                    </div>
+
+                </div>
+
+
+                <div id="busList" class="bus-list"></div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= SEAT SELECTION ================= -->
+
+        <section class="section-padding app-view" id="seatsView">
+
+            <div class="container">
+
+                <div class="results-header">
+
+                    <div>
+                        <span class="section-label">SELECT YOUR SEATS</span>
+                        <h2>Choose Your Favourite Seats</h2>
+                        <p id="seatBusTitle"></p>
+                        <p id="seatBusMeta"></p>
+                    </div>
+
+                    <button class="btn btn-outline-secondary"
+                        onclick="showView('results')">
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Back to Buses
+                    </button>
+
+                </div>
+
+
+                <div class="row g-4 mt-2">
+
+                    <div class="col-lg-7">
+
+                        <div class="seat-selection-card">
+
+                            <div class="seat-card-heading">
+                                <h5>Bus Seat Layout</h5>
+                                <span>
+                                    <i class="bi bi-steering-wheel"></i>
+                                    Driver
+                                </span>
+                            </div>
+
+                            <div class="seat-legend">
+
+                                <span>
+                                    <i class="legend-seat available"></i>
+                                    Available
+                                </span>
+
+                                <span>
+                                    <i class="legend-seat selected"></i>
+                                    Selected
+                                </span>
+
+                                <span>
+                                    <i class="legend-seat booked"></i>
+                                    Booked
+                                </span>
+
+                            </div>
+
+                            <div class="bus-seat-area">
+
+                                <div class="bus-front">
+                                    <i class="bi bi-steering-wheel"></i>
+                                </div>
+
+                                <div id="seatLayout" class="seat-layout"></div>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="col-lg-5">
+
+                        <div class="booking-summary-card">
+
+                            <h5>Your Booking Summary</h5>
+
+                            <div id="seatSummary">
+                                <p class="text-muted">Select seats to continue.</p>
+                            </div>
+
+                            <button id="continueBooking"
+                                class="btn btn-primary-custom w-100 mt-3"
+                                disabled>
+                                Continue
+                                <i class="bi bi-arrow-right ms-2"></i>
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PASSENGER DETAILS ================= -->
+
+        <section class="section-padding app-view" id="passengerView">
+
+            <div class="container">
+
+                <div class="results-header">
+
+                    <div>
+                        <span class="section-label">PASSENGER INFORMATION</span>
+                        <h2>Enter Passenger Details</h2>
+                        <p>Please provide the details of all passengers.</p>
+                    </div>
+
+                    <button class="btn btn-outline-secondary"
+                        onclick="showView('seats')">
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Back to Seats
+                    </button>
+
+                </div>
+
+
+                <div class="row g-4 mt-2">
+
+                    <div class="col-lg-7">
+
+                        <form id="passengerForm">
+
+                            <div class="booking-form-card">
+
+                                <h5>Contact Information</h5>
+
+                                <div class="row g-3">
+
+                                    <div class="col-md-6">
+
+                                        <label for="passengerPhone" class="form-label">
+                                            Mobile Number
+                                        </label>
+
+                                        <input type="tel"
+                                            class="form-control"
+                                            id="passengerPhone"
+                                            placeholder="Enter 10-digit mobile number"
+                                            maxlength="10"
+                                            required>
+
+                                    </div>
+
+                                    <div class="col-md-6">
+
+                                        <label for="email" class="form-label">
+                                            Email Address
+                                        </label>
+
+                                        <input type="email"
+                                            class="form-control"
+                                            id="email"
+                                            placeholder="Enter your email">
+
+                                    </div>
+
+                                </div>
+
+
+                                <hr class="my-4">
+
+                                <h5>Passenger Details</h5>
+
+                                <div id="passengerFields"></div>
+
+
+                                <button type="submit"
+                                    class="btn btn-primary-custom mt-4">
+                                    Continue to Payment
+                                    <i class="bi bi-arrow-right ms-2"></i>
+                                </button>
+
+                            </div>
+
+                        </form>
+
+                    </div>
+
+
+                    <div class="col-lg-5">
+
+                        <div class="booking-summary-card">
+
+                            <h5>Journey Summary</h5>
+
+                            <div id="passengerSummary"></div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= PAYMENT ================= -->
+
+        <section class="section-padding app-view" id="paymentView">
+
+            <div class="container">
+
+                <div class="section-heading text-center">
+
+                    <span class="section-label">FINAL STEP</span>
+
+                    <h2>Review and Confirm Your Booking</h2>
+
+                    <p>Check your journey details before confirming.</p>
+
+                </div>
+
+
+                <div class="row justify-content-center mt-4">
+
+                    <div class="col-lg-7">
+
+                        <div class="payment-card">
+
+                            <div id="paymentSummary"></div>
+
+                            <div class="payment-notice">
+                                <i class="bi bi-info-circle me-2"></i>
+                                This is a frontend demonstration.
+                                No real payment will be processed.
+                            </div>
+
+                            <button type="button"
+                                id="confirmPayment"
+                                class="btn btn-primary-custom w-100 mt-4">
+
+                                <i class="bi bi-shield-lock me-2"></i>
+                                Confirm Booking
+
+                            </button>
+
+                            <button type="button"
+                                class="btn btn-light w-100 mt-2"
+                                onclick="showView('passenger')">
+                                Go Back
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= BOOKING CONFIRMATION ================= -->
+
+        <section class="section-padding app-view" id="confirmationView">
+
+            <div class="container">
+
+                <div class="confirmation-heading text-center">
+
+                    <div class="success-icon">
+                        <i class="bi bi-check-lg"></i>
+                    </div>
+
+                    <h2>Booking Confirmed!</h2>
+
+                    <p>Your journey is booked. Have a wonderful trip!</p>
+
+                </div>
+
+
+                <div class="ticket-wrapper">
+
+                    <div id="ticket"></div>
+
+                    <div class="ticket-actions">
+
+                        <button class="btn btn-primary-custom"
+                            onclick="window.print()">
+                            <i class="bi bi-printer me-2"></i>
+                            Print Ticket
+                        </button>
+
+                        <button class="btn btn-outline-primary"
+                            onclick="newBooking()">
+                            <i class="bi bi-plus-circle me-2"></i>
+                            New Booking
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= MY BOOKINGS ================= -->
+
+        <section class="section-padding app-view" id="bookingsView">
+
+            <div class="container">
+
+                <div class="results-header">
+
+                    <div>
+                        <span class="section-label">YOUR TRAVEL HISTORY</span>
+                        <h2>My Bookings</h2>
+                        <p>View your previously confirmed bookings.</p>
+                    </div>
+
+                    <button class="btn btn-primary-custom"
+                        onclick="showView('home')">
+                        Book a Bus
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </button>
+
+                </div>
+
+
+                <div id="bookingList" class="booking-list mt-4"></div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer-section">
+
+        <div class="container">
+
+            <div class="row g-4">
+
+                <div class="col-lg-4">
+
+                    <a class="footer-brand" href="index.html">
+                        <i class="bi bi-bus-front-fill me-2"></i>
+                        Bus<span>Go</span>
+                    </a>
+
+                    <p class="footer-description">
+                        Making every journey comfortable, convenient
+                        and memorable. Travel your way with BusGo.
+                    </p>
+
+                    <div class="footer-social">
+
+                        <a href="#" aria-label="Facebook">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+
+                        <a href="#" aria-label="Instagram">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+
+                        <a href="#" aria-label="LinkedIn">
+                            <i class="bi bi-linkedin"></i>
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="col-lg-2 col-md-4">
+
+                    <h6>Quick Links</h6>
+
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#whyBusGo">Why BusGo?</a></li>
+                        <li><a href="#popularRoutes">Popular Routes</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-4">
+
+                    <h6>Our Services</h6>
+
+                    <ul class="footer-links">
+                        <li><a href="#searchSection">Bus Booking</a></li>
+                        <li><a href="#searchSection" onclick="showView('bookings')">My Bookings</a></li>
+                        <li><a href="contact.html">Customer Support</a></li>
+                    </ul>
+
+                </div>
+
+
+                <div class="col-lg-3 col-md-4">
+
+                    <h6>Contact Information</h6>
+
+                    <ul class="footer-links">
+                        <li>
+                            <i class="bi bi-envelope me-2"></i>
+                            support@busgo.demo
+                        </li>
+
+                        <li>
+                            <i class="bi bi-telephone me-2"></i>
+                            +91 98765 43210
+                        </li>
+
+                        <li>
+                            <i class="bi bi-geo-alt me-2"></i>
+                            Mumbai, India
+                        </li>
+                    </ul>
+
+                </div>
+
+            </div>
+
+
+            <hr class="footer-divider">
+
+            <div class="footer-bottom">
+                <p class="mb-0">
+                    © <span id="currentYear"></span> BusGo.
+                    All Rights Reserved.
+                </p>
+
+                <p class="mb-0">
+                    Made for comfortable journeys.
+                </p>
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- Custom JavaScript -->
+    <script src="js/app.js"></script>
+
+</body>
+</html>
